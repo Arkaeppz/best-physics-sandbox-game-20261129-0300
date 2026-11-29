@@ -105,3 +105,31 @@ main { display: flex; flex: 1; min-height: 0; }
 }
 #debug { color: #ff7b6b; font-size: 11px; padding: 0 12px; }
 #debug:empty { display: none; }
+
+/* Compact fit for short windows — including the 1280x480 size the
+   screenshots are taken at. On a short window the sidebar used to
+   scroll, which pushed the Rope/Pin/Bomb/Erase tools and the whole
+   challenge card out of the picture; here everything shrinks until
+   the full toolbar — parts, tools, challenges — fits on screen at
+   once. Tall windows keep the roomy layout above. */
+@media (max-height: 560px) {
+  #topbar { padding: 3px 10px; gap: 10px; }
+  .brand { font-size: 17px; }
+  .stat strong { font-size: 14px; }
+  .stat { min-width: 54px; }
+  #topbar button, #toolbar button { padding: 3px 6px; font-size: 11px; }
+  #toolbar { padding: 5px 6px; }
+  #toolbar h2 { font-size: 9px; margin: 5px 0 3px; }
+  #parts, #tools { gap: 4px; }
+  .part-btn { padding: 3px 2px !important; gap: 1px; }
+  .p-icon { width: 14px; height: 14px; }
+  .p-plank { height: 6px; margin: 4px 0; }
+  .p-beam { height: 7px; margin: 3px 0; }
+  .p-rocket { height: 8px; margin: 3px 0; }
+  .p-name { font-size: 9.5px; }
+  .p-key { display: none; }
+  #challenges { gap: 3px; }
+  .challenge { font-size: 10px; padding: 3px 5px; }
+  .keys-help { margin-top: 6px; font-size: 10px; line-height: 1.35; }
+  #hint { padding: 3px 12px; font-size: 12px; }
+}
