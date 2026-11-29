@@ -71,16 +71,29 @@ Checked against the real kit for this competition, not a sibling's:
   and lands, the bomb tool detonates, grab-and-fling, driving, gravity
   flips and the Tower/Launch presets all run.
 - Two runs of `main.ts` write byte-identical output trees, dossier
-  included (538,591 bytes, under the 1.5 MB cap). The four screenshots
-  are 1280×480 at 75–91 KB each (cap 256 KB); `game/` is 8 files and
-  74 KB in all (caps 993 files / 48 MB).
+  included (586,218 bytes, under the 1.5 MB cap), and re-shooting the
+  staged scenes reproduces the four screenshots byte for byte. The
+  four screenshots are 1280×480 at 85–97 KB each (cap 256 KB);
+  `game/` is 8 files and 76 KB in all (caps 993 files / 48 MB).
 - The cover staging was re-framed after a measured check on the gate's
-  own render size (canvas 392 px tall, ground at 366): the yard's
-  six-floor tower puts its top ball out of frame before anything moves,
-  and at five floors the base blast still lifts it to top=-8. The
-  staged cover therefore builds the tower at four floors — the ball
-  rides the collapse fully in shot, measured top=47 in the frozen
-  frame. The live Yard scene keeps its six-floor tower.
+  own render size: the yard's six-floor tower puts its top ball out
+  of frame before anything moves, so the staged cover builds the
+  tower at four floors and the ball rides the collapse fully in
+  shot. The live Yard scene keeps its six-floor tower.
+- V2 staging pass (after round 1 read mid-field: the game was fine,
+  the pictures undersold it). At the 1280×480 shot size the sidebar
+  used to scroll, cutting the Rope/Pin/Bomb/Erase tools and the
+  whole challenge card out of every screenshot; a compact layout
+  for short windows now fits parts, tools and challenges on screen
+  at once (tall windows keep the roomy layout). The build shot is
+  restaged whole: five tower floors — the tallest structure that
+  fits the frame entire, where eight floors ran 152 px past the top
+  of the canvas — with the wrecking crane's boulder mid-swing on
+  its chain, an ice stack and the balloon lifter in the same frame.
+  The flight shot is restaged over a settled, populated yard (18
+  bodies, up from 12). Staged frames now run the game's own
+  challenge check, so the card agrees with the counters: the cover
+  shows two challenges honestly won (6.1 m peak, 29.8 m/s).
 
 ---
 
