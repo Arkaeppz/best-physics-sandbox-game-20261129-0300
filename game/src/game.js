@@ -382,13 +382,16 @@ function trackPeaks() {
 
 function stageShot(name) {
   if (name === 'cover') {
-    // shorter than the live yard's six floors, measured on the gate's
-    // own render (canvas 392 tall, ground at 366): at six floors the
-    // tower's top ball spawns already out of frame, and at five it
-    // spawns at top=22 but the base blast lifts it ~30 px to top=-8 —
-    // still clipped. At four floors it spawns at top=84 and stays
-    // fully in shot through the collapse.
+    // shorter than the live yard's six floors: at the shot size a
+    // six-floor tower's top ball spawns already out of frame, and at
+    // five floors the base blast still lifts it out — at four floors
+    // it stays fully in shot through the collapse (measured: the
+    // frozen frame's topmost body sits 66 px below the canvas top).
     sceneYard(4);
+    // a boulder let loose at the top of the ramp: by the frozen frame
+    // it is rolling down toward the cart, a seventh part type in
+    // motion in the cover scene
+    spawnPart(world, 'boulder', W * 0.335 + 62, groundY - 108, 0, 0);
     // the tower's TNT cooks off: freeze mid-collapse with the cart's
     // rocket burning and the lifter already airborne
     for (let i = 0; i < 42; i++) stepWorld(world, 1 / 60);
@@ -400,29 +403,58 @@ function stageShot(name) {
     }
     const rocket = world.bodies.find((b) => b.kind === 'rocket');
     if (rocket) { rocket.fuseLeft = 0; rocket.burnLeft = 120; }
-    for (let i = 0; i < 8; i++) { stepWorld(world, 1 / 60); stepParticles(particles, 1 / 60); trackPeaks(); }
+    for (let i = 0; i < 10; i++) { stepWorld(world, 1 / 60); stepParticles(particles, 1 / 60); trackPeaks(); }
   } else if (name === 'build') {
+    // The build showcase: every blueprint on one skyline, everything
+    // inside the frame. Five tower floors is the tallest structure
+    // that fits the shot height whole — at eight floors the old
+    // staging ran 152 px past the top of the canvas, so the tower
+    // read as a cut-off column with no top and no ball. The wrecking
+    // crane (never shown in v1) fills the left third, its boulder
+    // caught mid-swing on its chain; the ice stack and the rising
+    // balloon lifter put two more materials and the rope joints in
+    // the same frame.
     clearWorld();
-    buildTower(world, W * 0.4, groundY, 8, 0);
-    buildPyramid(world, W * 0.78, groundY, 4, 0);
-    // a plank bridge from the tower toward the pyramid, lifter rising
-    spawnPart(world, 'plank', W * 0.56, groundY - 300, 0.06, 0);
-    spawnPart(world, 'plank', W * 0.63, groundY - 292, -0.05, 0);
-    buildBalloonLifter(world, W * 0.9, groundY, 0);
-    for (let i = 0; i < 40; i++) stepWorld(world, 1 / 60);
+    buildWreckingCrane(world, W * 0.15, groundY, 0);
+    buildTower(world, W * 0.44, groundY, 5, 0);
+    spawnPart(world, 'iceblock', W * 0.64, groundY - 16, 0, 0);
+    spawnPart(world, 'iceblock', W * 0.64, groundY - 48, 0, 0);
+    buildPyramid(world, W * 0.8, groundY, 4, 0);
+    buildBalloonLifter(world, W * 0.95, groundY, 0);
+    const wreckingBall = world.bodies.find((b) => b.kind === 'boulder');
+    if (wreckingBall) wreckingBall.vx = -150;
+    spawnPart(world, 'ball', W * 0.64, groundY - 320, 0, 0);
+    for (let i = 0; i < 34; i++) { stepWorld(world, 1 / 60); trackPeaks(); }
+    const trackedSpeed = peakSpeed;
     peakHeight = 0;
     for (const b of world.bodies) peakHeight = Math.max(peakHeight, (groundY - b.y) / METER);
+    peakSpeed = trackedSpeed;
   } else if (name === 'vehicle') {
+    // The flight shot, restaged denser than v1 (which froze just 12
+    // bodies in a mostly empty sky): the cart crosses mid-frame over
+    // a yard that is visibly built in — the lifter rising at the left,
+    // a boulder and an ice block on the ground line, a TNT charge
+    // waiting at the landing and the pyramid behind it. The cart is
+    // faster, so its speed trail draws and the counter shows it.
     clearWorld();
-    spawnRamp(world, W * 0.3, groundY - 52, -0.5, 300);
+    spawnRamp(world, W * 0.24, groundY - 52, -0.5, 300);
+    buildBalloonLifter(world, W * 0.08, groundY, 0);
     buildPyramid(world, W * 0.9, groundY, 3, 0);
-    const cart = buildRocketCart(world, W * 0.47, groundY - 190, 0);
-    cart.chassis.vx = 330; cart.chassis.vy = -140;
-    for (const w of cart.wheels) { w.vx = 330; w.vy = -140; }
+    spawnPart(world, 'tnt', W * 0.78, groundY - 20, 0, 0);
+    spawnPart(world, 'boulder', W * 0.62, groundY - 27, 0, 0);
+    spawnPart(world, 'iceblock', W * 0.7, groundY - 16, 0, 0);
+    // let the yard settle and the lifter climb before the cart is
+    // launched into it, so the frozen frame is a lived-in yard, not
+    // a fresh spawn (the cart itself is built after the settle —
+    // built before, it would fall out of the sky while waiting)
+    for (let i = 0; i < 30; i++) stepWorld(world, 1 / 60);
+    const cart = buildRocketCart(world, W * 0.42, groundY - 185, 0);
+    cart.chassis.vx = 430; cart.chassis.vy = -150;
+    for (const w of cart.wheels) { w.vx = 430; w.vy = -150; }
     cart.rocket.fuseLeft = 0;
     cart.rocket.burnLeft = 140;
-    cart.cargo.vx = 330; cart.cargo.vy = -140;
-    spawnPart(world, 'ball', W * 0.62, groundY - 210, 0, 0).vx = 260;
+    cart.cargo.vx = 430; cart.cargo.vy = -150;
+    spawnPart(world, 'ball', W * 0.58, groundY - 215, 0, 0).vx = 300;
     for (let i = 0; i < 12; i++) { stepWorld(world, 1 / 60); stepParticles(particles, 1 / 60); trackPeaks(); }
   } else if (name === 'boom') {
     clearWorld();
@@ -437,6 +469,9 @@ function stageShot(name) {
     booms++;
     for (let i = 0; i < 9; i++) { stepWorld(world, 1 / 60); stepParticles(particles, 1 / 60); trackPeaks(); }
   }
+  // mark any challenge the staged frame genuinely meets, the same
+  // check the live loop runs — the card must agree with the counters
+  checkChallenges();
   updateHud();
   renderChallenges();
 }
