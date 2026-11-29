@@ -1,0 +1,107 @@
+/* CRASHLAB YARD — workshop styling: dark steel panels, hazard yellow
+   accents, chunky readable labels so the UI reads at judge size. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #1d2733;
+  color: #eef4fa;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #2c3e50, #22303f);
+  border-bottom: 3px solid #f7b731;
+  flex-wrap: nowrap;
+}
+.brand { font-weight: 900; font-size: 20px; letter-spacing: 0.5px; white-space: nowrap; }
+.brand span { color: #f7b731; }
+.stats { display: flex; gap: 12px; }
+.stat { text-align: center; min-width: 62px; }
+.stat label { display: block; font-size: 8.5px; letter-spacing: 1px; color: #9fb4c7; }
+.stat strong { font-size: 16px; color: #ffd166; }
+#topbar nav { display: flex; gap: 5px; }
+#topbar button, #toolbar button {
+  background: #3a4f66;
+  color: #eef4fa;
+  border: 1px solid #58748f;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#topbar button:hover, #toolbar button:hover { background: #48637f; }
+#topbar button.active { background: #f7b731; color: #22303f; border-color: #f7b731; }
+.sysbtns { display: flex; gap: 5px; margin-left: auto; }
+main { display: flex; flex: 1; min-height: 0; }
+#toolbar {
+  width: 158px;
+  background: #243444;
+  border-right: 2px solid #3a4f66;
+  padding: 8px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+#toolbar h2 {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #f7b731;
+  margin: 8px 0 5px;
+}
+#toolbar h2:first-child { margin-top: 0; }
+#parts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.part-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px !important;
+}
+.part-btn.active { background: #f7b731 !important; color: #22303f !important; border-color: #f7b731 !important; }
+.p-icon { width: 22px; height: 22px; border-radius: 4px; background: #888; display: block; }
+.p-crate { background: #c98d4b; border: 2px solid #8a5a24; }
+.p-plank { background: #c98d4b; border: 2px solid #8a5a24; height: 9px; margin: 6px 0; }
+.p-beam { background: #9fb4c7; border: 2px solid #5d7186; height: 11px; margin: 5px 0; }
+.p-ball { background: #e2543e; border-radius: 50%; }
+.p-wheel { background: #3a3f45; border-radius: 50%; border: 3px solid #22262b; }
+.p-boulder { background: #8d9299; border-radius: 50% 46% 52% 48%; }
+.p-tnt { background: #d92b1f; border: 2px solid #7e130c; }
+.p-balloon { background: #ffb03a; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; }
+.p-rocket { background: linear-gradient(90deg, #9fb4c7 70%, #e2543e 70%); height: 12px; margin: 5px 0; }
+.p-iceblock { background: #bfe8f5; border: 2px solid #6fb6cf; }
+.p-name { font-size: 10.5px; font-weight: 700; line-height: 1; }
+.p-key { font-size: 9px; opacity: 0.65; }
+#tools { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.tool-btn.active { background: #f7b731 !important; color: #22303f !important; border-color: #f7b731 !important; }
+#challenges { display: flex; flex-direction: column; gap: 4px; }
+.challenge {
+  font-size: 11.5px;
+  background: #2e4257;
+  border: 1px solid #3f5a75;
+  border-radius: 6px;
+  padding: 5px 7px;
+}
+.challenge.won { background: #2e5d33; border-color: #57a05a; color: #d9ffd9; font-weight: 700; }
+.keys-help { margin-top: 10px; font-size: 11px; color: #9fb4c7; line-height: 1.5; }
+#stage { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+#wrap { flex: 1; position: relative; min-height: 0; }
+#yard { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#hint {
+  padding: 5px 12px;
+  background: #22303f;
+  color: #ffd166;
+  font-size: 12.5px;
+  border-top: 2px solid #3a4f66;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#debug { color: #ff7b6b; font-size: 11px; padding: 0 12px; }
+#debug:empty { display: none; }

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRASHLAB YARD — physics sandbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧨%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🧨 CRASHLAB <span>YARD</span></div>
+  <div class="stats">
+    <div class="stat"><label>PARTS</label><strong id="hud-parts">0</strong></div>
+    <div class="stat"><label>PEAK HEIGHT</label><strong id="hud-height">0.0 m</strong></div>
+    <div class="stat"><label>TOP SPEED</label><strong id="hud-speed">0.0 m/s</strong></div>
+    <div class="stat"><label>TOPPLED</label><strong id="hud-toppled">0</strong></div>
+    <div class="stat"><label>BOOMS</label><strong id="hud-booms">0</strong></div>
+  </div>
+  <nav class="scenes">
+    <button data-scene="yard">🏗 Yard</button>
+    <button data-scene="tower">🗼 Tower</button>
+    <button data-scene="launch">🚀 Launch</button>
+    <button data-scene="empty">🧹 Clear</button>
+  </nav>
+  <nav class="gravity">
+    <button data-gravity="earth" class="active">🌍 Earth</button>
+    <button data-gravity="moon">🌙 Moon</button>
+    <button data-gravity="zero">🛰 Zero-G</button>
+    <button data-gravity="flip">🔃 Flip</button>
+  </nav>
+  <div class="sysbtns">
+    <button id="pause-btn">⏸ Pause</button>
+    <button id="mute-btn">🔊 Sound</button>
+  </div>
+</header>
+<main>
+  <aside id="toolbar">
+    <h2>PARTS</h2>
+    <div id="parts"></div>
+    <h2>TOOLS</h2>
+    <div id="tools"></div>
+    <h2>CHALLENGES</h2>
+    <div id="challenges"></div>
+    <div class="keys-help">
+      <p><b>A / D</b> drive the cart</p>
+      <p><b>Space</b> ignite rockets</p>
+      <p><b>R</b> rotate the part</p>
+    </div>
+  </aside>
+  <section id="stage">
+    <div id="wrap"><canvas id="yard"></canvas></div>
+    <div id="hint">Pick a part, click the yard, make a mess.</div>
+    <div id="debug"></div>
+  </section>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
